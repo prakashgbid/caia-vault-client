@@ -1,11 +1,19 @@
 [project]
 name = "caia-vault-client"
 version = "0.1.0"
-description = "Shared Vault AppRole + KV-v2 client for CAIA services (extracted from 3 apps)."
+description = "Shared sync + async Vault AppRole + KV-v2 client for CAIA services. Zero LLM, pure HTTP. Enforces all-credentials-in-vault: bootstrap-only creds live in env, everything else is fetched at runtime."
 readme = "README.md"
-license = { text = "MIT" }
+license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
-authors = [{ name = "CAIA Contributors" }]
+authors = [{ name = "Prakash Gbid" }]
+keywords = ["vault", "hashicorp-vault", "approle", "kv-v2", "secrets", "caia"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
 dependencies = ["httpx>=0.27.2"]
 
 [project.optional-dependencies]
@@ -21,3 +29,14 @@ packages = ["src/caia_vault_client"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+
+[project.urls]
+Homepage = "https://github.com/prakashgbid/caia-vault-client"
+Repository = "https://github.com/prakashgbid/caia-vault-client"
+Issues = "https://github.com/prakashgbid/caia-vault-client/issues"
+Changelog = "https://github.com/prakashgbid/caia-vault-client/releases"
+
+[tool.semantic_release]
+version_toml = ["pyproject.toml:project.version"]
+branch = "main"
+build_command = "pip install build && python -m build"
